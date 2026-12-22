@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Đi Đâu Nào — Đi chơi nhóm không lo tính toán</title>
+  <meta name="description" content="Đi Đâu Nào giúp hội bạn thân lên lịch trình từng ngày, phân công đồ chuẩn bị, ghi hóa đơn chia tiền và chốt công nợ cuối chuyến — tất cả trong một ứng dụng." />
+  <meta name="theme-color" content="#FFF9EF" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <!-- TODO: đổi domain bên dưới khi gắn domain chính thức cho landing page -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="Đi Đâu Nào" />
+  <meta property="og:title" content="Đi Đâu Nào — Đi chơi nhóm không lo tính toán" />
+  <meta property="og:description" content="Lên lịch trình, phân công đồ chuẩn bị, ghi hóa đơn chia tiền và chốt công nợ cuối chuyến — tất cả trong một ứng dụng." />
+  <meta property="og:url" content="https://didaunao.io.vn/" />
+  <meta property="og:image" content="https://didaunao.io.vn/assets/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Đi Đâu Nào — Đi chơi nhóm không lo tính toán" />
+  <meta name="twitter:description" content="Lên lịch trình, phân công đồ chuẩn bị, ghi hóa đơn chia tiền và chốt công nợ cuối chuyến — tất cả trong một ứng dụng." />
+  <meta name="twitter:image" content="https://didaunao.io.vn/assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <style>
+    :root {
+      --cream: #FFF9EF;
+      --cream-2: #FFF1DA;
+      --paper: #FFFFFF;
+      --ink: #2E2016;
+      --ink-2: #3B2A17;
+      --muted: #7C6957;
+      --navy: #103C66;
+      --navy-deep: #0B2A48;
+      --navy-soft: #E7F1FA;
+      --amber: #F5A623;
+      --amber-deep: #D98500;
+      --amber-soft: #FFF0D2;
+      --teal: #1B8FB0;
+      --teal-soft: #E1F5FA;
+      --sky: #DDF2FF;
+      --green: #159A63;
+      --green-soft: #E3F6EC;
+      --line: #F0E2CE;
+      --shadow-sm: 0 10px 24px -14px rgba(120, 80, 20, .35);
+      --shadow: 0 24px 54px -28px rgba(120, 80, 20, .42);
+      --shadow-lg: 0 46px 80px -36px rgba(15, 45, 75, .55);
+      --r-lg: 30px;
+      --r-md: 22px;
+      --container: 1160px;
+      --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-head: "Baloo 2", "Be Vietnam Pro", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--cream);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    h1, h2, h3, h4 { font-family: var(--font-head); color: var(--ink); line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+    p { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    [hidden] { display: none !important; }
+    ::selection { background: #FFD27A; color: #2A1A0D; }
+    .container { width: min(100% - 40px, var(--container)); margin-inline: auto; }
+    .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .icon--fill { fill: currentColor; stroke: none; }
+    .skip-link { position: absolute; left: 16px; top: -70px; z-index: 100; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 12px; text-decoration: none; font-weight: 600; transition: top .2s; }
+    .skip-link:focus { top: 12px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+
+    /* ===== Header ===== */
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 249, 239, .88);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .site-header.is-scrolled { border-bottom-color: var(--line); box-shadow: 0 12px 30px -24px rgba(90, 60, 20, .4); }
+    .header-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 76px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img { width: 46px; height: 46px; object-fit: contain; background: linear-gradient(160deg, #FFF3DA, #FFE2A8); border-radius: 14px; padding: 3px; box-shadow: var(--shadow-sm); }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-text strong { font-family: var(--font-head); font-size: 1.4rem; font-weight: 800; color: var(--ink); }
+    .brand-text small { font-size: .72rem; color: var(--muted); font-weight: 500; margin-top: 3px; }
+    .main-nav { display: flex; align-items: center; gap: 4px; }
+    .main-nav > a:not(.btn) { text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--ink-2); padding: 9px 14px; border-radius: 999px; transition: background .2s, color .2s; }
+    .main-nav > a:not(.btn):hover { background: var(--amber-soft); color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--font-body); font-weight: 700; border: 0; cursor: pointer; text-decoration: none; border-radius: 999px; padding: 14px 26px; font-size: 1rem; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn--amber { background: linear-gradient(135deg, #FFB93E, #F5A623); color: #3A2405; box-shadow: 0 12px 26px -12px rgba(225, 142, 8, .65); }
+    .btn--amber:hover { transform: translateY(-2px); box-shadow: 0 18px 30px -12px rgba(225, 142, 8, .7); }
+    .main-nav .nav-cta { margin-left: 10px; padding: 11px 22px; font-size: .92rem; }
+    .nav-toggle { display: none; width: 46px; height: 46px; border-radius: 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); align-items: center; justify-content: center; cursor: pointer; }
+    .nav-toggle .icon { width: 24px; height: 24px; }
+
+    /* ===== Generic section helpers ===== */
+    .section { position: relative; padding: 96px 0; }
+    .section-head { max-width: 700px; margin: 0 auto 52px; text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #9A5B00; background: var(--amber-soft); padding: 7px 14px; border-radius: 999px; margin-bottom: 16px; }
+    .section-head h2 { font-size: clamp(2rem, 3.8vw, 2.9rem); font-weight: 800; color: #2A1A0D; margin-bottom: 14px; }
+    .section-head p { color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+    .js .reveal[data-delay="1"] { transition-delay: .09s; }
+    .js .reveal[data-delay="2"] { transition-delay: .18s; }
+    .js .reveal[data-delay="3"] { transition-delay: .27s; }
+
+    /* ===== Store buttons ===== */
+    .store-btn { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; background: #0F2238; color: #fff; border-radius: 16px; padding: 11px 20px 11px 16px; border: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 16px 30px -18px rgba(9, 25, 44, .8); transition: transform .2s, box-shadow .2s, background .2s; }
+    .store-btn:hover { transform: translateY(-2px); background: #14304C; color: #fff; box-shadow: 0 20px 34px -18px rgba(9, 25, 44, .85); }
+    .store-btn .icon { width: 28px; height: 28px; color: #fff; }
+    .store-btn > span { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+    .store-btn small { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; opacity: .72; font-weight: 600; }
+    .store-btn strong { font-family: var(--font-head); font-size: 1.16rem; font-weight: 700; letter-spacing: .01em; }
+    .store-btn.is-soon { background: rgba(255, 255, 255, .72); color: var(--ink); border: 1px dashed #D9C5A6; box-shadow: none; cursor: default; }
+    .store-btn.is-soon:hover { transform: none; background: rgba(255, 255, 255, .8); color: var(--ink); box-shadow: none; }
+    .store-btn.is-soon .icon { color: var(--ink); }
+
+    /* ===== Hero ===== */
+    .hero { position: relative; padding: 56px 0 88px; overflow: clip;
+      background:
+        radial-gradient(circle at 8% 10%, rgba(255, 209, 122, .55), transparent 34%),
+        radial-gradient(circle at 94% 16%, rgba(111, 209, 232, .34), transparent 36%),
+        radial-gradient(circle at 72% 102%, rgba(255, 196, 120, .3), transparent 46%);
+    }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center; }
+    .eyebrow-pill { display: inline-flex; align-items: center; gap: 9px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px 8px 12px; font-size: .85rem; font-weight: 600; color: var(--ink-2); box-shadow: var(--shadow-sm); }
+    .eyebrow-pill .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(245, 166, 35, .2); flex: none; }
+    .hero h1 { font-size: clamp(2.45rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; margin: 22px 0 20px; color: #2A1A0D; }
+    .hl { background: linear-gradient(180deg, transparent 60%, #FFD27A 60%, #FFD27A 93%, transparent 93%); padding: 0 4px; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .hero .lead { font-size: 1.08rem; color: var(--muted); max-width: 34em; line-height: 1.72; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .hero-note { margin-top: 14px; font-size: .85rem; color: var(--muted); }
+    .hero-perks { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 24px; font-size: .9rem; font-weight: 600; color: var(--ink-2); }
+    .hero-perks li { display: flex; align-items: center; gap: 8px; }
+    .perk-check { width: 22px; height: 22px; border-radius: 50%; background: var(--green-soft); color: var(--green); display: grid; place-items: center; flex: none; }
+    .perk-check .icon { width: 13px; height: 13px; stroke-width: 2.8; }
+
+    /* Phone frame */
+    .hero-stage { position: relative; display: flex; justify-content: center; padding: 10px 0; }
+    .hero-stage::before { content: ""; position: absolute; width: min(86%, 430px); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(150deg, #FFE1A6, #FFC46B 50%, #FFDD9E); top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: .6; filter: blur(4px); }
+    .orbit { position: absolute; width: 112%; aspect-ratio: 1; border: 2px dashed rgba(27, 143, 176, .32); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+    .hero-phone-wrap { position: relative; z-index: 2; width: min(300px, 66vw); animation: floaty 6.5s ease-in-out infinite; }
+    .phone { position: relative; background: linear-gradient(160deg, #243B55, #0C1B2C); border-radius: 44px; padding: 10px; box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, .18); }
+    .phone::before { content: ""; position: absolute; right: -3px; top: 23%; width: 3px; height: 52px; background: #1A2B40; border-radius: 0 3px 3px 0; }
+    .phone-screen { position: relative; border-radius: 34px; overflow: hidden; aspect-ratio: 720 / 1445; background: #fff; }
+    .phone-screen img { width: 100%; height: 100%; object-fit: cover; }
+    .phone-notch { position: absolute; z-index: 3; top: 17px; left: 50%; transform: translateX(-50%); width: 30%; aspect-ratio: 5 / 1; border-radius: 999px; background: #0C1B2C; }
+    .phone--sm { padding: 8px; border-radius: 36px; }
+    .phone--sm .phone-screen { border-radius: 28px; }
+    .phone--sm .phone-notch { display: none; }
+    .float { position: absolute; z-index: 3; display: flex; align-items: center; gap: 12px; background: rgba(255, 255, 255, .95); border: 1px solid rgba(240, 226, 206, .9); border-radius: 20px; box-shadow: var(--shadow); padding: 12px 16px; backdrop-filter: blur(8px); animation: bob 5.5s ease-in-out infinite; }
+    .float--hello { top: 5%; left: -3%; animation-delay: .3s; }
+    .float--hello img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: var(--amber-soft); padding: 2px; flex: none; }
+    .float--hello p { font-size: .8rem; line-height: 1.35; font-weight: 500; max-width: 128px; color: var(--ink-2); }
+    .float--hello p span { display: block; font-family: var(--font-head); font-size: 1.05rem; font-weight: 800; color: var(--navy); line-height: 1.2; }
+    .float--budget { bottom: 8%; left: -8%; flex-direction: column; align-items: flex-start; gap: 7px; min-width: 204px; animation-delay: 1s; }
+    .float--budget small { font-size: .72rem; color: var(--muted); font-weight: 600; }
+    .float--budget strong { font-family: var(--font-head); font-size: 1.35rem; color: var(--navy); line-height: 1; }
+    .float--budget .bar { width: 100%; height: 8px; border-radius: 999px; background: #E8EEF5; overflow: hidden; }
+    .float--budget .bar i { display: block; height: 100%; width: 86%; border-radius: inherit; background: linear-gradient(90deg, #FFB93E, #F5A623); }
+    .float--budget .bar-row { display: flex; justify-content: space-between; width: 100%; font-size: .68rem; font-weight: 600; color: var(--muted); }
+    .float--done { top: 19%; right: -6%; gap: 8px; padding: 9px 15px 9px 10px; border-radius: 999px; font-size: .86rem; font-weight: 700; color: #0E6B45; animation-delay: 1.6s; }
+    .sticker { position: absolute; z-index: 4; right: -3%; bottom: 5%; width: 92px; height: 92px; border-radius: 50%; background: linear-gradient(145deg, #FFC24B, #F5A623); color: #3A2405; display: grid; place-items: center; text-align: center; font-family: var(--font-head); font-weight: 800; font-size: 1.2rem; line-height: 1.05; border: 3px solid #FFF7E6; box-shadow: 0 18px 30px -14px rgba(225, 142, 8, .7); animation: bobRot 6.5s ease-in-out infinite; animation-delay: .8s; }
+    .sticker small { display: block; font-family: var(--font-body); font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .72; margin-top: 2px; }
+    @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-1.4deg); } 50% { transform: translateY(-12px) rotate(1.4deg); } }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes bobRot { 0%, 100% { transform: rotate(9deg) translateY(0); } 50% { transform: rotate(5deg) translateY(-8px); } }
+
+    /* ===== Ticker ===== */
+    .ticker { background: var(--navy); color: #FFF6E4; padding: 16px 0; overflow: hidden; }
+    .ticker-track { display: flex; width: max-content; animation: ticker 36s linear infinite; }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    .ticker-group { display: flex; align-items: center; }
+    .ticker-group li { display: flex; align-items: center; white-space: nowrap; font-family: var(--font-head); font-weight: 700; font-size: 1.08rem; letter-spacing: .01em; }
+    .ticker-group li::after { content: "✦"; color: #FFC24B; margin: 0 28px; font-size: .8em; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    /* ===== Bento features ===== */
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; }
+    .card { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 30px; box-shadow: var(--shadow); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+    .card:hover { transform: translateY(-4px); }
+    .card h3 { font-size: 1.45rem; font-weight: 800; margin-bottom: 10px; }
+    .card > p, .card .card-text p { color: var(--muted); font-size: .96rem; line-height: 1.66; }
+    .card-icon { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; background: var(--amber-soft); color: var(--amber-deep); margin-bottom: 18px; flex: none; }
+    .card-icon .icon { width: 26px; height: 26px; }
+    .card--a { grid-column: span 8; background: linear-gradient(150deg, #134674 0%, #0C2E52 100%); border-color: transparent; color: #EAF2FA; display: grid; grid-template-columns: 1.02fr .98fr; gap: 26px; align-items: center; }
+    .card--a::before { content: ""; position: absolute; right: -90px; top: -90px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 193, 75, .3), transparent 68%); pointer-events: none; }
+    .card--a h3 { color: #fff; }
+    .card--a .card-text p { color: #C9DCEE; }
+    .card--a .card-icon { background: rgba(255, 255, 255, .12); color: #FFC24B; }
+    .card--b { grid-column: span 4; display: flex; flex-direction: column; }
+    .card--c, .card--d, .card--e { grid-column: span 4; }
+    .card--d { background: linear-gradient(165deg, #FFF8EA, #FFE9C2); border-color: #F4DDB8; }
+    .card--e { background: linear-gradient(165deg, #F3FAFD, #E1F4FA); border-color: #CFE9F2; }
+    .card--f { grid-column: span 12; background: linear-gradient(120deg, #FFF3DD 0%, #FFF9EF 42%, #E6F6FB 100%); }
+    .tl { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; }
+    .tl-item { display: grid; grid-template-columns: 44px 30px 1fr; gap: 10px; align-items: center; }
+    .tl-time { font-size: .78rem; font-weight: 700; color: #BFD6EA; text-align: right; }
+    .tl-ico { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: rgba(255, 255, 255, .12); color: #FFC24B; }
+    .tl-ico .icon { width: 16px; height: 16px; }
+    .tl-box { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .12); border-radius: 14px; padding: 9px 12px; display: flex; flex-direction: column; gap: 2px; }
+    .tl-box strong { font-size: .85rem; color: #fff; font-weight: 600; line-height: 1.35; }
+    .tl-box small { font-size: .7rem; color: #A9C6E2; }
+    .tl-tag { font-size: .62rem; font-weight: 700; letter-spacing: .06em; color: #FFD98A; text-transform: uppercase; }
+    .tl-box--hi { background: linear-gradient(135deg, #FFC24B, #F5A623); border-color: transparent; }
+    .tl-box--hi strong { color: #3A2405; }
+    .tl-box--hi small, .tl-box--hi .tl-tag { color: #6B4700; }
+    .mock-paper { background: #FFF8EE; border: 1px solid var(--line); border-radius: 20px; padding: 16px 16px 14px; margin-top: auto; }
+    .card--b .mock-paper { margin-top: 20px; }
+    .mock-label { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .mock-total { font-family: var(--font-head); font-weight: 800; font-size: 1.7rem; color: var(--navy); line-height: 1.25; margin: 2px 0 10px; }
+    .mock-bar { height: 9px; border-radius: 99px; background: #E9EEF4; overflow: hidden; }
+    .mock-bar i { display: block; height: 100%; width: 86%; border-radius: inherit; background: linear-gradient(90deg, #FFC24B, #F5A623); }
+    .mock-meta { display: flex; justify-content: space-between; gap: 8px; font-size: .72rem; font-weight: 600; color: var(--muted); margin-top: 7px; }
+    .mock-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .chip { display: inline-flex; align-items: center; gap: 4px; font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #EAF2FA; color: var(--navy); white-space: nowrap; line-height: 1.4; }
+    .chip .icon { width: 12px; height: 12px; stroke-width: 2.6; }
+    .chip--amber { background: var(--amber-soft); color: #8A5200; }
+    .chip--green { background: var(--green-soft); color: #0E6B45; }
+    .chip--teal { background: var(--teal-soft); color: #12657D; }
+    .chip--gray { background: #EFEBE4; color: #6B5B4B; }
+    .check-list { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+    .check-item { display: flex; align-items: center; gap: 10px; background: #FFFBF5; border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; font-size: .85rem; font-weight: 600; }
+    .check-box { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #D9CBB8; display: grid; place-items: center; flex: none; color: #fff; }
+    .check-box .icon { width: 12px; height: 12px; stroke-width: 3; }
+    .check-item.is-done .check-box { background: var(--green); border-color: var(--green); }
+    .check-item.is-done .item-name { text-decoration: line-through; color: var(--muted); }
+    .check-item .who { margin-left: auto; font-style: normal; font-size: .72rem; color: var(--muted); font-weight: 600; flex: none; }
+    .transfer-list { display: flex; flex-direction: column; gap: 9px; margin-top: 18px; }
+    .transfer { display: flex; align-items: center; gap: 7px; background: rgba(255, 255, 255, .9); border: 1px solid rgba(225, 170, 80, .35); border-radius: 16px; padding: 9px 11px; box-shadow: 0 10px 20px -16px rgba(160, 100, 20, .5); }
+    .avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .64rem; background: #E7F1FA; color: var(--navy); flex: none; }
+    .avatar--b { background: var(--amber-soft); color: #8A5200; }
+    .avatar-arrow { color: var(--amber-deep); display: grid; place-items: center; }
+    .avatar-arrow .icon { width: 13px; height: 13px; stroke-width: 2.4; }
+    .transfer-info { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; margin-right: auto; }
+    .transfer-info small { font-size: .68rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .transfer-info strong { font-family: var(--font-head); font-size: 1rem; color: var(--ink); white-space: nowrap; }
+    .transfer-status { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex: none; }
+    .transfer-status .chip { font-size: .62rem; padding: 3px 8px; }
+    .chat-mock { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+    .bubble { max-width: 90%; padding: 9px 13px; border-radius: 16px 16px 16px 6px; background: #fff; border: 1px solid #D8E9F1; font-size: .84rem; font-weight: 500; color: var(--ink); line-height: 1.45; }
+    .bubble--me { align-self: flex-end; background: #DCEEFF; border-color: #C4E0FA; border-radius: 16px 16px 6px 16px; }
+    .bubble small { display: block; font-size: .64rem; color: var(--muted); margin-top: 3px; font-weight: 600; text-align: right; }
+    .card--f { display: flex; flex-direction: column; gap: 22px; }
+    .card-f-head { display: flex; align-items: center; gap: 18px; }
+    .card-f-head .card-icon { margin-bottom: 0; background: #fff; box-shadow: var(--shadow-sm); color: var(--teal); }
+    .card-f-head p { margin-top: 4px; }
+    .utils { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .util { display: flex; align-items: flex-start; gap: 12px; background: rgba(255, 255, 255, .82); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+    .util-icon { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; flex: none; background: var(--sky); color: var(--navy); }
+    .util:nth-child(2) .util-icon { background: var(--amber-soft); color: var(--amber-deep); }
+    .util:nth-child(3) .util-icon { background: var(--green-soft); color: var(--green); }
+    .util:nth-child(4) .util-icon { background: #F0E7FF; color: #6B46C1; }
+    .util-icon .icon { width: 20px; height: 20px; }
+    .util strong { display: block; font-size: .94rem; font-weight: 700; color: var(--ink); margin-bottom: 3px; line-height: 1.35; }
+    .util p { font-size: .82rem; color: var(--muted); line-height: 1.55; }
+
+    /* ===== Screens carousel ===== */
+    .screens { padding-top: 80px; }
+    .screens-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+    .screens-top .section-head { margin: 0; text-align: left; max-width: 640px; }
+    .carousel-btns { display: flex; gap: 10px; flex: none; padding-bottom: 6px; }
+    .cbtn { width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--navy); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow-sm); transition: background .2s, transform .2s, opacity .2s; }
+    .cbtn:hover { background: var(--amber-soft); transform: translateY(-2px); }
+    .cbtn:disabled { opacity: .35; cursor: default; transform: none; }
+    .cbtn .icon { width: 22px; height: 22px; stroke-width: 2.2; }
+    .screens-track { display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px 6px 32px; margin: 0 -6px; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .screens-track::-webkit-scrollbar { display: none; }
+    .screen-card { flex: 0 0 clamp(220px, 23.5vw, 258px); margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+    .screen-card .phone { width: 100%; transition: transform .3s ease; }
+    .screen-card:hover .phone { transform: translateY(-8px) rotate(-1deg); }
+    .screen-cap strong { display: block; font-family: var(--font-head); font-size: 1.22rem; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+    .screen-cap span { display: block; font-size: .88rem; color: var(--muted); line-height: 1.55; max-width: 240px; }
+
+    /* ===== Settle highlight ===== */
+    .settle-wrap { padding: 40px 0 72px; }
+    .settle { position: relative; border-radius: 40px; background: linear-gradient(135deg, #0F3A63 0%, #0B2A48 55%, #123F6B 100%); color: #EAF2FA; padding: clamp(30px, 5vw, 64px); display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center; overflow: hidden; box-shadow: 0 44px 80px -40px rgba(10, 35, 65, .7); }
+    .settle::before { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(245, 166, 35, .32), transparent 65%); pointer-events: none; }
+    .settle::after { content: ""; position: absolute; left: -90px; bottom: -140px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(27, 143, 176, .4), transparent 65%); pointer-events: none; }
+    .settle > * { position: relative; z-index: 1; }
+    .eyebrow--dark { background: rgba(255, 193, 75, .16); color: #FFD07A; }
+    .settle h2 { color: #fff; font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 800; margin-bottom: 16px; }
+    .settle .settle-desc { color: #C9DCEE; line-height: 1.72; font-size: 1rem; }
+    .settle-list { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+    .settle-list li { display: flex; gap: 12px; align-items: flex-start; font-size: .95rem; font-weight: 500; color: #EAF2FA; }
+    .settle-list .perk-check { background: rgba(53, 200, 140, .18); color: #63E2AB; margin-top: 2px; }
+    .settle-card { background: #FFFDF8; color: var(--ink); border-radius: 28px; padding: 24px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55); max-width: 430px; width: 100%; justify-self: end; transform: rotate(1.5deg); }
+    .sc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+    .sc-head strong { font-family: var(--font-head); font-size: 1.22rem; font-weight: 800; color: var(--ink); }
+    .sc-rows { display: flex; flex-direction: column; gap: 10px; }
+    .sc-row { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+    .sc-row .avatar { width: 32px; height: 32px; font-size: .68rem; }
+    .sc-row .transfer-info { margin-right: auto; }
+    .sc-row .transfer-info small { font-size: .7rem; white-space: normal; }
+    .sc-row .transfer-info strong { font-size: 1.02rem; }
+    .sc-row .transfer-status .chip { font-size: .64rem; padding: 3px 8px; }
+    .sc-foot { margin-top: 14px; font-size: .76rem; color: var(--muted); text-align: center; }
+
+    /* ===== How it works ===== */
+    .how { background: linear-gradient(180deg, rgba(255, 241, 218, 0) 0%, #FFF0D8 16%, #FFEAC8 84%, rgba(255, 241, 218, 0) 100%); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .step { position: relative; background: #fff; border: 1px solid #F3DFC0; border-radius: var(--r-lg); padding: 34px 28px 30px; box-shadow: var(--shadow); }
+    .step-num { width: 54px; height: 54px; border-radius: 18px; display: grid; place-items: center; font-family: var(--font-head); font-weight: 800; font-size: 1.4rem; background: var(--navy); color: #FFD07A; margin-bottom: 18px; }
+    .step:nth-child(2) .step-num { background: linear-gradient(145deg, #FFC24B, #F5A623); color: #3A2405; }
+    .step:nth-child(3) .step-num { background: linear-gradient(145deg, #2AA6C7, #1B8FB0); color: #fff; }
+    .step h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 10px; }
+    .step p { color: var(--muted); font-size: .96rem; line-height: 1.68; }
+
+    /* ===== FAQ ===== */
+    .faq-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 48px; align-items: start; }
+    .faq-intro { position: sticky; top: 110px; }
+    .faq-intro h2 { font-size: clamp(2rem, 3.8vw, 2.9rem); font-weight: 800; color: #2A1A0D; margin: 14px 0; }
+    .faq-intro > p { color: var(--muted); line-height: 1.72; }
+    .faq-contact { margin-top: 24px; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow-sm); font-size: .92rem; }
+    .faq-contact strong { font-family: var(--font-head); font-size: 1.15rem; font-weight: 800; color: var(--ink); }
+    .faq-contact span { color: var(--muted); }
+    .faq-contact a { font-weight: 700; color: var(--navy); text-decoration: none; border-bottom: 2px solid rgba(245, 166, 35, .65); width: fit-content; }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-sm); overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+    .faq-item[open] { border-color: #F1D3A4; box-shadow: var(--shadow); }
+    .faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 19px 22px; font-weight: 700; font-size: 1.02rem; color: var(--ink); line-height: 1.45; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-plus { width: 30px; height: 30px; border-radius: 50%; background: var(--amber-soft); color: var(--amber-deep); display: grid; place-items: center; flex: none; transition: transform .25s, background .25s, color .25s; }
+    .faq-plus .icon { width: 15px; height: 15px; stroke-width: 2.6; }
+    .faq-item[open] .faq-plus { transform: rotate(45deg); background: var(--amber); color: #3A2405; }
+    .faq-answer { padding: 0 22px 20px; color: var(--muted); font-size: .96rem; line-height: 1.72; }
+    .faq-answer a { color: var(--navy); font-weight: 600; }
+
+    /* ===== Final CTA ===== */
+    .cta-wrap { padding: 40px 0 100px; }
+    .cta-card { position: relative; border-radius: 40px; background: linear-gradient(140deg, #FFD98A 0%, #FFC24B 45%, #F5A623 100%); padding: clamp(32px, 5vw, 60px); display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 4vw, 48px); align-items: center; overflow: hidden; box-shadow: 0 40px 70px -34px rgba(225, 142, 8, .55); }
+    .cta-card::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(120, 70, 0, .13) 1.6px, transparent 1.7px); background-size: 22px 22px; opacity: .55; pointer-events: none; }
+    .cta-card::after { content: ""; position: absolute; right: -100px; bottom: -150px; width: 360px; height: 360px; border-radius: 50%; background: rgba(255, 255, 255, .28); pointer-events: none; }
+    .cta-mascot { position: relative; z-index: 1; width: clamp(120px, 15vw, 170px); aspect-ratio: 1; border-radius: 36px; background: #FFFDF8; padding: 12px; box-shadow: 0 24px 40px -18px rgba(120, 70, 0, .45); transform: rotate(-4deg); }
+    .cta-mascot img { width: 100%; height: 100%; object-fit: contain; }
+    .cta-body { position: relative; z-index: 1; }
+    .cta-body h2 { font-size: clamp(1.9rem, 3.8vw, 2.8rem); font-weight: 800; color: #33200A; margin-bottom: 12px; }
+    .cta-body > p { color: #4A320F; font-size: 1.04rem; line-height: 1.7; max-width: 36em; font-weight: 500; }
+    .cta-body .hero-cta { margin-top: 26px; }
+    .cta-body .hero-note { color: #5A3E12; font-weight: 600; }
+    .cta-body .store-btn { background: #132B47; }
+    .cta-body .store-btn.is-soon { background: rgba(255, 255, 255, .68); border-color: rgba(90, 55, 0, .28); color: #3A2405; }
+    .cta-body .store-btn.is-soon .icon { color: #3A2405; }
+
+    /* ===== Footer ===== */
+    .site-footer { background: #2A1B10; color: #D8C7B4; padding: 64px 0 28px; overflow: hidden; }
+    .footer-grid { display: grid; grid-template-columns: 1.45fr .75fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+    .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .footer-brand img { width: 46px; height: 46px; border-radius: 14px; background: #FFF3DA; padding: 3px; object-fit: contain; }
+    .footer-brand strong { font-family: var(--font-head); font-size: 1.4rem; font-weight: 800; color: #fff; }
+    .site-footer p { font-size: .92rem; line-height: 1.72; color: #BFAE9B; max-width: 34em; }
+    .site-footer h4 { font-family: var(--font-body); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #FFC24B; font-weight: 700; margin-bottom: 16px; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { color: #E7DACB; text-decoration: none; font-size: .93rem; width: fit-content; transition: color .2s; }
+    .footer-links a:hover { color: #FFC24B; }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; padding-top: 24px; font-size: .84rem; color: #9C8A77; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1120px) {
+      .brand-text small { display: none; }
+      .brand-text strong { font-size: 1.3rem; }
+      .main-nav > a:not(.btn) { padding: 9px 11px; font-size: .9rem; white-space: nowrap; }
+      .main-nav .nav-cta { margin-left: 4px; padding: 11px 18px; }
+      .float--done { right: 0; }
+    }
+    @media (max-width: 1080px) {
+      .card--a, .card--b { grid-column: span 12; }
+      .card--c, .card--d, .card--e, .card--f { grid-column: span 6; }
+      .utils { grid-template-columns: 1fr 1fr; }
+      .card-f-head { align-items: flex-start; }
+    }
+    @media (max-width: 980px) {
+      .nav-toggle { display: inline-flex; }
+      .brand-text small { display: none; }
+      .main-nav { position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 14px; box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility .2s; }
+      .main-nav.is-open { opacity: 1; visibility: visible; transform: none; }
+      .main-nav > a:not(.btn) { padding: 12px 16px; border-radius: 14px; }
+      .main-nav .nav-cta { margin: 8px 0 0; padding: 14px 22px; }
+      .no-js .main-nav { position: static; flex-direction: row; flex-wrap: wrap; opacity: 1; visibility: visible; transform: none; background: none; border: 0; box-shadow: none; padding: 0; }
+      .hero { padding: 36px 0 68px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+      .hero-copy { text-align: center; }
+      .hero .lead { margin-inline: auto; }
+      .hero-cta, .hero-perks { justify-content: center; }
+      .hero-stage { width: 100%; max-width: 420px; margin-inline: auto; }
+      .float--hello { left: 0; top: 4%; }
+      .float--budget { left: 0; bottom: 6%; }
+      .float--done { right: 0; top: 18%; }
+      .sticker { right: 2%; bottom: 2%; width: 80px; height: 80px; font-size: 1.02rem; }
+      .settle { grid-template-columns: 1fr; gap: 32px; }
+      .settle-card { justify-self: start; transform: none; max-width: 460px; }
+      .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+      .faq-intro { position: static; }
+    }
+    @media (max-width: 860px) {
+      .section { padding: 72px 0; }
+      .steps { grid-template-columns: 1fr; }
+      .step { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: start; padding: 26px 24px; }
+      .step-num { margin-bottom: 0; grid-row: span 2; }
+      .step h3 { margin-bottom: 6px; }
+      .screens-top { flex-direction: column; align-items: flex-start; gap: 18px; }
+      .screens-top .section-head { text-align: left; }
+      .carousel-btns { padding-bottom: 0; }
+      .screen-card { flex-basis: min(74vw, 250px); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid > :first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 760px) {
+      .card--c, .card--d, .card--e, .card--f { grid-column: span 12; }
+      .card--a { grid-template-columns: 1fr; gap: 20px; }
+      .card { padding: 26px 22px; }
+      .cta-card { grid-template-columns: 1fr; gap: 24px; }
+      .cta-mascot { width: 108px; border-radius: 28px; padding: 9px; }
+      .faq-item summary { padding: 17px 18px; font-size: .98rem; }
+      .faq-answer { padding: 0 18px 18px; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 32px, var(--container)); }
+      .header-inner { height: 68px; }
+      .brand img { width: 42px; height: 42px; }
+      .brand-text strong { font-size: 1.25rem; }
+      .hero h1 { font-size: clamp(2.15rem, 10.4vw, 2.7rem); }
+      .hero .lead { font-size: 1rem; }
+      .hero-stage { max-width: 350px; }
+      .hero-phone-wrap { width: min(280px, 68vw); }
+      .float { padding: 9px 11px; border-radius: 16px; gap: 9px; }
+      .float--hello img { width: 38px; height: 38px; }
+      .float--hello p { max-width: 104px; font-size: .72rem; }
+      .float--hello p span { font-size: .92rem; }
+      .float--budget { min-width: 176px; }
+      .float--budget strong { font-size: 1.12rem; }
+      .float--done { font-size: .76rem; padding: 7px 11px 7px 7px; top: 15%; }
+      .sticker { width: 70px; height: 70px; font-size: .9rem; }
+      .sticker small { font-size: .5rem; }
+      .float, .hero-phone-wrap, .sticker { animation: none; }
+      .section-head { margin-bottom: 36px; }
+      .section-head p { font-size: .98rem; }
+      .store-btn { padding: 10px 16px 10px 13px; border-radius: 14px; }
+      .store-btn strong { font-size: 1.05rem; }
+      .store-btn .icon { width: 25px; height: 25px; }
+      .hero-cta { gap: 10px; }
+      .hero-perks { gap: 8px 16px; font-size: .84rem; }
+      .utils { grid-template-columns: 1fr; }
+      .settle { border-radius: 30px; }
+      .settle-card { padding: 18px 14px; border-radius: 24px; }
+      .sc-head strong { font-size: 1.08rem; }
+      .sc-row { padding: 9px 9px; gap: 6px; }
+      .cta-card { border-radius: 30px; }
+      .cta-wrap { padding: 24px 0 72px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .site-footer { padding: 48px 0 24px; }
+    }
+    @media (max-width: 380px) {
+      .sc-row .transfer-info small { display: none; }
+      .sc-row .avatar { width: 28px; height: 28px; }
+      .float--done { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      .js .reveal { opacity: 1; transform: none; }
+      .ticker-track { animation: none; width: auto; flex-wrap: wrap; padding: 0 20px; row-gap: 8px; }
+      .ticker-group { flex-wrap: wrap; row-gap: 8px; }
+      .ticker-group[aria-hidden="true"] { display: none; }
+      .float, .sticker, .hero-phone-wrap { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.4 4.4L19 7.5" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5" /></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5" /></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M8 3v4M16 3v4M3.5 10h17" /></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6.5 3h11v18l-2.75-1.9L12 21l-2.75-1.9L6.5 21V3z" /><path d="M9.5 8.5h5M9.5 12.5h5" /></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="4" /><path d="M8.2 12l2.5 2.5 5.1-5.5" /></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3.5 7.5a3 3 0 0 1 3-3H17v3" /><rect x="3.5" y="7.5" width="17" height="12.5" rx="3" /><path d="M16 13.8h2" /></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.7 7L4 19.8l1.3-4.5a8 8 0 1 1 15.2-3.8z" /><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" /></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3l1.9 4.8 4.8 1.9-4.8 1.9L11 16.4l-1.9-4.8L4.3 9.7l4.8-1.9L11 3z" /><path d="M18.5 14.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3z" /></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" /><circle cx="9" cy="9" r="1.15" fill="currentColor" stroke="none" /><circle cx="15" cy="9" r="1.15" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none" /><circle cx="9" cy="15" r="1.15" fill="currentColor" stroke="none" /><circle cx="15" cy="15" r="1.15" fill="currentColor" stroke="none" /></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5.5 4h9l4 4v12h-13V4z" /><path d="M14.5 4v4h4M9 13h6M9 16.5h4" /></symbol>
+    <symbol id="i-currency" viewBox="0 0 24 24"><path d="M4 8.5h13.5l-3.2-3.2M20 15.5H6.5l3.2 3.2" /></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="3" /><path d="M15.5 8.5V6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2" /></symbol>
+    <symbol id="i-playstore" viewBox="0 0 24 24"><path d="M3.6 2.3c-.3.4-.5 1-.5 1.6v16.2c0 .6.2 1.2.5 1.6l.1.1 9.1-9.1v-.2L3.7 2.2l-.1.1zM16 15.3l-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.6 0 2.2l-3.6 2-.1-.1zM15.9 15.4L12.9 12.4 3.6 21.7c.4.3 1 .3 1.6 0l10.7-6.3zM15.9 8.6L5.2 2.3c-.6-.3-1.2-.3-1.6 0l9.3 10.1 3-3.8z" /></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.7-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.5 2.1 2.6 2.1s1.5-.7 2.9-.7 1.7.7 2.9.7 2-1 2.7-2c.9-1.2 1.2-2.4 1.2-2.5-.1 0-2.7-1-2.7-3.5zM14.4 6.3c.6-.7 1-1.7.9-2.8-.9 0-2 .6-2.6 1.3-.6.6-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.2z" /></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Bỏ qua và xem nội dung</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Đi Đâu Nào — về đầu trang">
+        <img src="assets/logo.png" alt="" width="46" height="46" />
+        <span class="brand-text"><strong>Đi đâu nào!</strong><small>Đi chơi nhóm, không lo tính toán</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
+        <a href="#tinh-nang">Tính năng</a>
+        <a href="#man-hinh">Màn hình app</a>
+        <a href="#chot-tien">Chốt tiền</a>
+        <a href="#cach-hoat-dong">Cách hoạt động</a>
+        <a href="#faq">Hỏi đáp</a>
+        <a class="btn btn--amber nav-cta" href="#tai-app">Tải ứng dụng</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mainNav">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-pill"><span class="dot"></span>Ứng dụng lên kế hoạch chuyến đi nhóm</span>
+          <h1>Đi đâu nào?<br /><span class="hl">Cả nhóm lo chung</span>,<br />đi là tới!</h1>
+          <p class="lead">Lên lịch trình từng ngày, phân công đồ cần chuẩn bị, ghi hóa đơn chia tiền và chốt công nợ cuối chuyến — tất cả trong một ứng dụng, đồng bộ tức thì cho cả nhóm.</p>
+          <div class="hero-cta">
+            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.qietdo.didaunao" target="_blank" rel="noopener">
+              <svg class="icon icon--fill" aria-hidden="true"><use href="#i-playstore" /></svg>
+              <span><small>Tải trên</small><strong>Google Play</strong></span>
+            </a>
+            <a class="store-btn" href="https://apps.apple.com/app/id6846671778" target="_blank" rel="noopener">
+              <svg class="icon icon--fill" aria-hidden="true"><use href="#i-apple" /></svg>
+              <span><small>Tải trên</small><strong>App Store</strong></span>
+            </a>
+          </div>
+          <p class="hero-note">Có trên Google Play và App Store</p>
+        </div>
+
+        <div class="hero-stage">
+          <div class="orbit" aria-hidden="true"></div>
+          <div class="hero-phone-wrap">
+            <div class="phone">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <img src="assets/screens/home.jpg" width="720" height="1445" alt="Màn hình trang chủ ứng dụng Đi Đâu Nào với chuyến đi sắp tới Tam Cốc và Phố cổ Hoa Lư" fetchpriority="high" />
+              </div>
+            </div>
+          </div>
+          <div class="float float--hello" aria-hidden="true">
+            <img src="assets/logo.png" alt="" width="46" height="46" />
+            <p><span>Đi đâu nào?</span>Cả nhóm lên kế hoạch chung!</p>
+          </div>
+          <div class="float float--done" aria-hidden="true">
+            <span class="perk-check"><svg class="icon"><use href="#i-check" /></svg></span>6/9 đã xong
+          </div>
+          <div class="float float--budget" aria-hidden="true">
+            <small>Tổng chi chuyến đi</small>
+            <strong>4.180.000 đ</strong>
+            <span class="bar"><i></i></span>
+            <span class="bar-row"><span>Ngân sách dự kiến</span><span>85,8%</span></span>
+          </div>
+          <div class="sticker" aria-hidden="true">Đi thôi!<small>Lên đường</small></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" role="region" aria-label="Điểm nổi bật">
+      <div class="ticker-track">
+        <ul class="ticker-group">
+          <li>Lịch trình từng ngày</li>
+          <li>Danh sách chuẩn bị</li>
+          <li>Hóa đơn &amp; chia tiền</li>
+          <li>Chốt công nợ cuối chuyến</li>
+          <li>Chat nhóm riêng từng chuyến</li>
+          <li>Vòng quay may mắn</li>
+          <li>Ghi chú chuyến đi</li>
+          <li>Đổi ngoại tệ nhanh</li>
+          <li>Mẫu chuyến đi có sẵn</li>
+        </ul>
+        <ul class="ticker-group" aria-hidden="true">
+          <li>Lịch trình từng ngày</li>
+          <li>Danh sách chuẩn bị</li>
+          <li>Hóa đơn &amp; chia tiền</li>
+          <li>Chốt công nợ cuối chuyến</li>
+          <li>Chat nhóm riêng từng chuyến</li>
+          <li>Vòng quay may mắn</li>
+          <li>Ghi chú chuyến đi</li>
+          <li>Đổi ngoại tệ nhanh</li>
+          <li>Mẫu chuyến đi có sẵn</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="section" id="tinh-nang">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Tính năng</span>
+          <h2>Một app, lo hết chuyến đi</h2>
+          <p>Từ lúc cả nhóm rủ nhau “đi đâu nào” đến lúc chốt tiền cuối chuyến — mọi thứ nằm gọn trong một ứng dụng, cập nhật thời gian thực cho tất cả thành viên.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card card--a reveal">
+            <div class="card-text">
+              <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg></span>
+              <h3>Lịch trình rõ ràng từng ngày</h3>
+              <p>Lên timeline theo giờ, đính kèm địa điểm, link Google Maps và chi phí dự kiến. Cả nhóm cùng theo dõi và cập nhật thời gian thực — không lo lạc nhau hay trễ giờ.</p>
+            </div>
+            <div class="tl" aria-hidden="true">
+              <div class="tl-item">
+                <span class="tl-time">06:30</span>
+                <span class="tl-ico"><svg class="icon"><use href="#i-arrow-right" /></svg></span>
+                <div class="tl-box"><span class="tl-tag">Di chuyển</span><strong>Tập trung ở Gốc Đa</strong><small>Gửi đồ · Nhận xe</small></div>
+              </div>
+              <div class="tl-item">
+                <span class="tl-time">08:30</span>
+                <span class="tl-ico"><svg class="icon"><use href="#i-sparkles" /></svg></span>
+                <div class="tl-box tl-box--hi"><span class="tl-tag">Tham quan</span><strong>Check-in Quảng trường Lâm Viên &amp; Hồ Xuân Hương</strong><small>Cổng vào Quảng trường Lâm Viên</small></div>
+              </div>
+              <div class="tl-item">
+                <span class="tl-time">12:00</span>
+                <span class="tl-ico"><svg class="icon"><use href="#i-note" /></svg></span>
+                <div class="tl-box"><span class="tl-tag">Ăn uống</span><strong>Ăn trưa ở quán Gốc Đa</strong><small>Quán Gốc Đa</small></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--b reveal" data-delay="1">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-receipt" /></svg></span>
+            <h3>Hóa đơn &amp; chia tiền sòng phẳng</h3>
+            <p>Ghi hóa đơn theo danh mục, chia đều hoặc chia theo người tham gia thực tế. Tổng chi, số tiền bạn đã chi và ngân sách dự kiến luôn rõ ràng.</p>
+            <div class="mock-paper" aria-hidden="true">
+              <div class="mock-label">Tổng chi chuyến đi</div>
+              <div class="mock-total">4.180.000 đ</div>
+              <div class="mock-bar"><i></i></div>
+              <div class="mock-meta"><span>Ngân sách: 4.870.000 đ</span><span>Đã dùng 85,8%</span></div>
+              <div class="mock-chips">
+                <span class="chip chip--amber">Ăn uống</span>
+                <span class="chip chip--teal">Di chuyển</span>
+                <span class="chip chip--gray">16 hóa đơn</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--c reveal">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-list" /></svg></span>
+            <h3>Danh sách chuẩn bị</h3>
+            <p>Phân công rõ ai mang gì, kèm giá ước tính và ghi chú — không mua trùng, không quên đồ.</p>
+            <ul class="check-list" aria-hidden="true">
+              <li class="check-item is-done"><span class="check-box"><svg class="icon"><use href="#i-check" /></svg></span><span class="item-name">Kem chống nắng · 2 chai</span><em class="who">Tún</em></li>
+              <li class="check-item"><span class="check-box"></span><span class="item-name">Sạc dự phòng · 1 cái</span><em class="who">Tít</em></li>
+              <li class="check-item is-done"><span class="check-box"><svg class="icon"><use href="#i-check" /></svg></span><span class="item-name">Bài Ma Sói · 1 hộp</span><em class="who">Tún</em></li>
+            </ul>
+          </article>
+
+          <article class="card card--d reveal" data-delay="1">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-wallet" /></svg></span>
+            <h3>Chốt công nợ cuối chuyến</h3>
+            <p>Cuối chuyến, app tự tính ai chuyển cho ai bao nhiêu. Cả nhóm xác nhận đã chuyển / đã nhận — không còn ngại nhắc nợ.</p>
+            <div class="transfer-list" aria-hidden="true">
+              <div class="transfer">
+                <span class="avatar">Tít</span>
+                <span class="avatar-arrow"><svg class="icon"><use href="#i-arrow-right" /></svg></span>
+                <span class="avatar avatar--b">Tệt</span>
+                <span class="transfer-info"><small>Tít chuyển cho Tệt</small><strong>150.000 đ</strong></span>
+                <span class="transfer-status"><span class="chip chip--green">Đã chuyển</span></span>
+              </div>
+              <div class="transfer">
+                <span class="avatar">Tún</span>
+                <span class="avatar-arrow"><svg class="icon"><use href="#i-arrow-right" /></svg></span>
+                <span class="avatar">Tít</span>
+                <span class="transfer-info"><small>Tún chuyển cho Tít</small><strong>90.000 đ</strong></span>
+                <span class="transfer-status"><span class="chip chip--amber">Chờ xác nhận</span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--e reveal" data-delay="2">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg></span>
+            <h3>Chat nhóm riêng từng chuyến</h3>
+            <p>Bàn tính, chốt kèo hay gửi ảnh ngay trong chuyến đi — không lo trôi tin nhắn quan trọng giữa bao nhóm khác.</p>
+            <div class="chat-mock" aria-hidden="true">
+              <div class="bubble">Chuẩn bị đi chưa mấy con rắn độc?<small>20:15</small></div>
+              <div class="bubble bubble--me">Hahaha, nhớ mang tý sinh tố lúa mạch nha 😂<small>20:16 ✓✓</small></div>
+              <div class="bubble">Oke không?<small>20:17</small></div>
+            </div>
+          </article>
+
+          <article class="card card--f reveal">
+            <div class="card-f-head">
+              <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles" /></svg></span>
+              <div class="card-text">
+                <h3>Tiện ích nho nhỏ, chuyến đi vui hơn</h3>
+                <p>Vài công cụ nhỏ giúp cả nhóm chốt kèo nhanh và xử lý mọi tình huống dọc đường.</p>
+              </div>
+            </div>
+            <div class="utils">
+              <div class="util">
+                <span class="util-icon"><svg class="icon" aria-hidden="true"><use href="#i-dice" /></svg></span>
+                <div><strong>Vòng quay may mắn</strong><p>Quay chọn món ăn, địa điểm hoặc phân công việc.</p></div>
+              </div>
+              <div class="util">
+                <span class="util-icon"><svg class="icon" aria-hidden="true"><use href="#i-note" /></svg></span>
+                <div><strong>Ghi chú chuyến đi</strong><p>Lưu nhanh mẹo hay, địa chỉ và thông tin khẩn cấp.</p></div>
+              </div>
+              <div class="util">
+                <span class="util-icon"><svg class="icon" aria-hidden="true"><use href="#i-currency" /></svg></span>
+                <div><strong>Đổi ngoại tệ nhanh</strong><p>Quy đổi tỷ giá siêu tốc khi vi vu nước ngoài.</p></div>
+              </div>
+              <div class="util">
+                <span class="util-icon"><svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg></span>
+                <div><strong>Mẫu &amp; sao chép chuyến đi</strong><p>Bắt đầu nhanh từ mẫu có sẵn hoặc nhân bản chuyến cũ.</p></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section screens" id="man-hinh">
+      <div class="container">
+        <div class="screens-top reveal">
+          <div class="section-head">
+            <span class="eyebrow">Màn hình thực tế</span>
+            <h2>Ngắm app tận mắt</h2>
+            <p>Những màn hình cả nhóm sẽ dùng mỗi ngày — rõ ràng, gọn gàng và dễ thương.</p>
+          </div>
+          <div class="carousel-btns">
+            <button class="cbtn" id="screensPrev" type="button" aria-label="Xem màn hình trước"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left" /></svg></button>
+            <button class="cbtn" id="screensNext" type="button" aria-label="Xem màn hình tiếp theo"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right" /></svg></button>
+          </div>
+        </div>
+
+        <div class="screens-track reveal" id="screensTrack" tabindex="0" aria-label="Thư viện màn hình ứng dụng">
+          <figure class="screen-card">
+            <div class="phone phone--sm"><div class="phone-notch" aria-hidden="true"></div><div class="phone-screen"><img src="assets/screens/trip.jpg" width="720" height="1445" loading="lazy" decoding="async" alt="Màn hình chi tiết chuyến đi Đà Lạt với lịch trình từng ngày" /></div></div>
+            <figcaption class="screen-cap"><strong>Lịch trình từng ngày</strong><span>Timeline theo giờ, gắn địa điểm và đánh dấu hoàn thành.</span></figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="phone phone--sm"><div class="phone-notch" aria-hidden="true"></div><div class="phone-screen"><img src="assets/screens/checklist.jpg" width="720" height="1445" loading="lazy" decoding="async" alt="Màn hình danh sách chuẩn bị đồ đạc có phân công người phụ trách" /></div></div>
+            <figcaption class="screen-cap"><strong>Danh sách chuẩn bị</strong><span>Phân công rõ ai mang gì, tick xong là gọn.</span></figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="phone phone--sm"><div class="phone-notch" aria-hidden="true"></div><div class="phone-screen"><img src="assets/screens/expenses.jpg" width="720" height="1445" loading="lazy" decoding="async" alt="Màn hình chi phí và hóa đơn với tổng chi, ngân sách dự kiến và từng khoản chia" /></div></div>
+            <figcaption class="screen-cap"><strong>Chi phí &amp; hóa đơn</strong><span>Tổng chi, ngân sách và từng khoản chia rõ ràng.</span></figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="phone phone--sm"><div class="phone-notch" aria-hidden="true"></div><div class="phone-screen"><img src="assets/screens/chat.jpg" width="720" height="1445" loading="lazy" decoding="async" alt="Màn hình trò chuyện nhóm của chuyến đi" /></div></div>
+            <figcaption class="screen-cap"><strong>Trò chuyện nhóm</strong><span>Kênh chat riêng cho từng chuyến đi, gửi ảnh thoải mái.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="settle-wrap" id="chot-tien">
+      <div class="container">
+        <div class="settle reveal">
+          <div>
+            <span class="eyebrow eyebrow--dark">Chốt tiền cuối chuyến</span>
+            <h2>Đi chơi vui, về nhà vẫn sòng phẳng</h2>
+            <p class="settle-desc">App tự tính số dư ròng và gợi ý ai chuyển cho ai bao nhiêu — chỉ cần thanh toán đúng một lần cho người nhận tiền. Cả nhóm xác nhận đã chuyển / đã nhận ngay trên app, không còn cảnh ngại ngùng khi nhắc nợ.</p>
+            <ul class="settle-list">
+              <li><span class="perk-check"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span>Tự động tổng hợp công nợ từ mọi hóa đơn trong chuyến</li>
+              <li><span class="perk-check"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span>Xác nhận “đã chuyển” / “đã nhận” rõ ràng cho từng người</li>
+              <li><span class="perk-check"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span>Không giữ tiền, không xử lý giao dịch — tiền chuyển trực tiếp giữa các thành viên</li>
+            </ul>
+          </div>
+
+          <div class="settle-card" aria-label="Ví dụ minh họa màn hình chốt tiền cuối chuyến">
+            <div class="sc-head">
+              <strong>Chốt tiền cuối chuyến</strong>
+              <span class="chip chip--teal">4 thành viên</span>
+            </div>
+            <div class="sc-rows" aria-hidden="true">
+              <div class="sc-row">
+                <span class="avatar">Tít</span>
+                <span class="avatar-arrow"><svg class="icon"><use href="#i-arrow-right" /></svg></span>
+                <span class="avatar avatar--b">Tệt</span>
+                <span class="transfer-info"><small>Tít chuyển cho Tệt</small><strong>150.000 đ</strong></span>
+                <span class="transfer-status"><span class="chip chip--green">✓ Đã chuyển</span></span>
+              </div>
+              <div class="sc-row">
+                <span class="avatar">Tún</span>
+                <span class="avatar-arrow"><svg class="icon"><use href="#i-arrow-right" /></svg></span>
+                <span class="avatar">Tít</span>
+                <span class="transfer-info"><small>Tún chuyển cho Tít</small><strong>90.000 đ</strong></span>
+                <span class="transfer-status"><span class="chip chip--amber">Chờ xác nhận</span></span>
+              </div>
+              <div class="sc-row">
+                <span class="avatar avatar--b">Tệt</span>
+                <span class="avatar-arrow"><svg class="icon"><use href="#i-arrow-right" /></svg></span>
+                <span class="avatar">Tún</span>
+                <span class="transfer-info"><small>Tệt chuyển cho Tún</small><strong>40.000 đ</strong></span>
+                <span class="transfer-status"><span class="chip chip--teal">✓ Đã nhận</span></span>
+              </div>
+            </div>
+            <p class="sc-foot">Hình minh họa cách hiển thị trên ứng dụng</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how" id="cach-hoat-dong">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Cách hoạt động</span>
+          <h2>Ba bước là lên đường</h2>
+          <p>Không cần họp bàn cả buổi tối — cả nhóm chỉ cần cài app và vào chung một chuyến.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Tạo chuyến đi &amp; rủ cả nhóm</h3>
+            <p>Đặt tên, chọn ngày và mời bạn bè. Thành viên xác nhận tham gia là bắt đầu thấy chung lịch trình, hóa đơn và cuộc trò chuyện của chuyến.</p>
+          </article>
+          <article class="step reveal" data-delay="1">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Cùng lên kế hoạch &amp; ghi chép</h3>
+            <p>Thêm lịch trình từng ngày, phân công đồ cần chuẩn bị, ghi hóa đơn chia tiền và nhắn tin ngay trong chuyến. Mọi thay đổi được đồng bộ tức thì.</p>
+          </article>
+          <article class="step reveal" data-delay="2">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Chốt tiền &amp; xách balo lên đường</h3>
+            <p>Cuối chuyến, xem ai chuyển cho ai bao nhiêu và xác nhận đã chuyển / đã nhận. Xong là hết nợ — đi chơi vẫn vui vẻ như lúc đi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-intro reveal">
+          <span class="eyebrow">Hỏi đáp</span>
+          <h2>Câu hỏi thường gặp</h2>
+          <p>Vài thắc mắc hay gặp trước khi cả nhóm cùng tải app. Chưa tìm thấy câu trả lời? Cứ nhắn cho tụi mình nhé.</p>
+          <div class="faq-contact">
+            <strong>Cần hỗ trợ thêm?</strong>
+            <span>Gửi email về hộp thư hỗ trợ:</span>
+            <a href="mailto:doquyetads@gmail.com">doquyetads@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="faq-list reveal" data-delay="1">
+          <details class="faq-item" open>
+            <summary>Ứng dụng có sẵn trên nền tảng nào?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#i-plus" /></svg></span></summary>
+            <div class="faq-answer">Đi Đâu Nào có trên cả Android (Google Play) và iOS (App Store).</div>
+          </details>
+          <details class="faq-item">
+            <summary>App có giữ tiền hay chuyển tiền hộ không?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#i-plus" /></svg></span></summary>
+            <div class="faq-answer">Không. Ứng dụng chỉ là công cụ ghi nhận hóa đơn và tính toán chia tiền theo dữ liệu bạn nhập. Việc chuyển tiền thực tế diễn ra bên ngoài ứng dụng, trực tiếp giữa các thành viên.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Những ai xem được dữ liệu chuyến đi của tôi?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#i-plus" /></svg></span></summary>
+            <div class="faq-answer">Thành viên đã xác nhận tham gia chuyến đi xem được lịch trình, hóa đơn, tin nhắn và thông tin cơ bản của nhau (tên hiển thị, ảnh đại diện). Lưu ý: khi bạn chia sẻ link chuyến đi, người nhận link vẫn có thể xem trước một phần kế hoạch — hãy cân nhắc trước khi chia sẻ công khai.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Khi mạng yếu thì app có dùng được không?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#i-plus" /></svg></span></summary>
+            <div class="faq-answer">Có. Một phần dữ liệu được lưu ngay trên thiết bị để ứng dụng chạy mượt và vẫn dùng được khi mạng yếu hoặc offline. Khi có mạng trở lại, dữ liệu sẽ được đồng bộ cho cả nhóm.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Đăng nhập bằng cách nào?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#i-plus" /></svg></span></summary>
+            <div class="faq-answer">Bạn đăng nhập bằng tài khoản Google có sẵn — nhanh gọn, không cần nhớ thêm mật khẩu mới.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Làm sao để xóa tài khoản và dữ liệu?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#i-plus" /></svg></span></summary>
+            <div class="faq-answer">Bạn có thể xóa tài khoản ngay trong ứng dụng, hoặc gửi yêu cầu theo hướng dẫn tại <a href="https://legal.didaunao.io.vn/delete-account.html" target="_blank" rel="noopener">trang Xóa tài khoản &amp; dữ liệu</a>.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Giao diện có hỗ trợ tiếng Anh không?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#i-plus" /></svg></span></summary>
+            <div class="faq-answer">Có. Toàn bộ giao diện, nút điều khiển và hệ thống điều hướng trong ứng dụng hỗ trợ cả tiếng Việt lẫn tiếng Anh.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-wrap" id="tai-app">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div class="cta-mascot">
+            <img src="assets/logo.png" width="170" height="170" loading="lazy" alt="Linh vật capybara của ứng dụng Đi Đâu Nào" />
+          </div>
+          <div class="cta-body">
+            <h2>Hội bạn thân lại hỏi “Đi đâu nào?”</h2>
+            <p>Tải Đi Đâu Nào để chuyến tới vừa vui vừa sòng phẳng — từ lúc lên kế hoạch đến lúc chốt tiền cuối cùng.</p>
+            <div class="hero-cta">
+              <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.qietdo.didaunao" target="_blank" rel="noopener">
+                <svg class="icon icon--fill" aria-hidden="true"><use href="#i-playstore" /></svg>
+                <span><small>Tải trên</small><strong>Google Play</strong></span>
+              </a>
+              <a class="store-btn" href="https://apps.apple.com/app/id6846671778" target="_blank" rel="noopener">
+                <svg class="icon icon--fill" aria-hidden="true"><use href="#i-apple" /></svg>
+                <span><small>Tải trên</small><strong>App Store</strong></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.png" alt="" width="46" height="46" />
+            <strong>Đi đâu nào!</strong>
+          </div>
+          <p>Ứng dụng giúp hội bạn thân lên kế hoạch, quản lý chi tiêu và chốt tiền sòng phẳng cho mỗi chuyến đi — đi chơi nhóm không lo tính toán.</p>
+        </div>
+        <div>
+          <h4>Khám phá</h4>
+          <nav class="footer-links" aria-label="Liên kết khám phá">
+            <a href="#tinh-nang">Tính năng</a>
+            <a href="#man-hinh">Màn hình app</a>
+            <a href="#chot-tien">Chốt tiền cuối chuyến</a>
+            <a href="#cach-hoat-dong">Cách hoạt động</a>
+            <a href="#faq">Câu hỏi thường gặp</a>
+          </nav>
+        </div>
+        <div>
+          <h4>Hỗ trợ &amp; pháp lý</h4>
+          <nav class="footer-links" aria-label="Liên kết hỗ trợ và pháp lý">
+            <a href="https://legal.didaunao.io.vn/" target="_blank" rel="noopener">Chính sách bảo mật</a>
+            <a href="https://legal.didaunao.io.vn/terms.html" target="_blank" rel="noopener">Điều khoản sử dụng</a>
+            <a href="https://legal.didaunao.io.vn/delete-account.html" target="_blank" rel="noopener">Xóa tài khoản &amp; dữ liệu</a>
+            <a href="https://link.didaunao.io.vn/" target="_blank" rel="noopener">Trang chia sẻ chuyến đi</a>
+            <a href="mailto:doquyetads@gmail.com">doquyetads@gmail.com</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Đi Đâu Nào · Chủ thể vận hành: Đỗ Minh Quyết</span>
+        <span>Lên kế hoạch nhóm dễ dàng — đi chơi không lo tính toán.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.getElementById('siteHeader');
+      var toggle = document.getElementById('navToggle');
+      var nav = document.getElementById('mainNav');
+
+      // Header shadow khi cuộn
+      function onScroll() {
+        header.classList.toggle('is-scrolled', window.scrollY > 8);
+      }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // Menu mobile
+      function setNav(open) {
+        nav.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+      }
+      toggle.addEventListener('click', function () {
+        setNav(!nav.classList.contains('is-open'));
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setNav(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setNav(false);
+      });
+      document.addEventListener('click', function (e) {
+        if (!nav.contains(e.target) && !toggle.contains(e.target)) setNav(false);
+      });
+
+      // Hiệu ứng xuất hiện khi cuộn
+      var reveals = document.querySelectorAll('.reveal');
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if ('IntersectionObserver' in window && !reduceMotion) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // Carousel màn hình
+      var track = document.getElementById('screensTrack');
+      var prevBtn = document.getElementById('screensPrev');
+      var nextBtn = document.getElementById('screensNext');
+      if (track && prevBtn && nextBtn) {
+        function stepSize() {
+          var card = track.querySelector('.screen-card');
+          return card ? card.getBoundingClientRect().width + 26 : 300;
+        }
+        function updateBtns() {
+          var max = track.scrollWidth - track.clientWidth;
+          var noOverflow = max <= 4;
+          prevBtn.hidden = noOverflow;
+          nextBtn.hidden = noOverflow;
+          if (noOverflow) return;
+          prevBtn.disabled = track.scrollLeft <= 4;
+          nextBtn.disabled = track.scrollLeft >= max - 4;
+        }
+        prevBtn.addEventListener('click', function () {
+          track.scrollBy({ left: -stepSize(), behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+        nextBtn.addEventListener('click', function () {
+          track.scrollBy({ left: stepSize(), behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+        track.addEventListener('scroll', updateBtns, { passive: true });
+        window.addEventListener('resize', updateBtns);
+        updateBtns();
+        window.addEventListener('load', updateBtns);
+      }
+
+      // FAQ: mở một câu hỏi thì tự đóng các câu còn lại
+      var faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(function (item) {
+        item.addEventListener('toggle', function () {
+          if (item.open) {
+            faqItems.forEach(function (other) {
+              if (other !== item && other.open) other.open = false;
+            });
+          }
+        });
+      });
+
+      // Năm hiện tại ở footer
+      var year = document.getElementById('year');
+      if (year) year.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
